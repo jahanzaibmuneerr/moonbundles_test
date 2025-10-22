@@ -1,12 +1,524 @@
 /* ==========================================
    CSS Variables - Moon Bundles Brand
    ========================================== */
+
+/* Polaris Component Branding */
+.Polaris-Button--primary {
+  background: var(--gradient-primary) !important;
+  border-color: var(--color-brand-navy) !important;
+  box-shadow: 0 4px 12px rgba(3, 27, 79, 0.3) !important;
+  color: var(--color-brand-white) !important;
+}
+
+.Polaris-Button--primary:hover {
+  background: var(--gradient-accent) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 6px 16px rgba(247, 119, 9, 0.4) !important;
+  transform: translateY(-1px);
+  transition: all 0.3s ease;
+  color: var(--color-brand-white) !important;
+}
+
+.Polaris-Button--secondary {
+  background: var(--color-brand-white) !important;
+  border-color: var(--color-brand-navy) !important;
+  color: var(--color-brand-navy) !important;
+  box-shadow: 0 2px 8px rgba(3, 27, 79, 0.2) !important;
+}
+
+.Polaris-Button--secondary:hover {
+  background: var(--color-brand-navy) !important;
+  border-color: var(--color-brand-navy) !important;
+  color: var(--color-brand-white) !important;
+  box-shadow: 0 4px 12px rgba(3, 27, 79, 0.3) !important;
+  transform: translateY(-1px);
+  transition: all 0.3s ease;
+}
+
+.Polaris-Badge--success {
+  background: var(--gradient-accent) !important;
+  color: var(--color-brand-white) !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+.Polaris-Badge--info {
+  background: var(--gradient-primary) !important;
+  color: var(--color-brand-white) !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+.Polaris-Badge--attention {
+  background: var(--color-accent-light) !important;
+  color: var(--color-accent) !important;
+  border: 1px solid var(--color-accent) !important;
+  font-weight: 600 !important;
+}
+
+.Polaris-Badge--warning {
+  background: var(--color-accent-light) !important;
+  color: var(--color-accent) !important;
+  border: 1px solid var(--color-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* Revenue text styling */
+.offerRevenue {
+  color: var(--color-accent) !important;
+  font-weight: 700 !important;
+}
+
+/* Metric value styling */
+.metricValue {
+  background: var(--gradient-primary) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 700 !important;
+}
+
+/* Metric trend styling */
+.metricTrend {
+  background: var(--color-accent-light) !important;
+  color: var(--color-accent) !important;
+  border: 1px solid var(--color-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* Stage badge styling */
+.stageBadge {
+  background: var(--gradient-primary) !important;
+  color: var(--color-brand-white) !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+/* AOV metric styling */
+.aovMetric {
+  background: var(--gradient-accent) !important;
+  color: var(--color-brand-white) !important;
+  box-shadow: 0 4px 12px rgba(247, 119, 9, 0.3) !important;
+}
+
+.aovMetricDisabled {
+  background: var(--gradient-disabled) !important;
+  color: var(--color-gray-600) !important;
+  box-shadow: none !important;
+}
+
+/* Partner banner styling */
+.partnerBanner {
+  background: var(--gradient-accent) !important;
+  color: var(--color-brand-white) !important;
+  min-width: 120px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Partner card horizontal layout */
+.Polaris-Card:has(.partnerBanner) {
+  transition: all 0.3s ease !important;
+}
+
+.Polaris-Card:has(.partnerBanner):hover {
+  box-shadow: 0 8px 24px rgba(3, 27, 79, 0.15) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Partner content layout */
+.Polaris-Card:has(.partnerBanner) .Polaris-InlineStack {
+  align-items: flex-start !important;
+}
+
+.Polaris-Card:has(.partnerBanner) .Polaris-Thumbnail {
+  border: 2px solid var(--color-gray-200) !important;
+  transition: all 0.3s ease !important;
+}
+
+.Polaris-Card:has(.partnerBanner):hover .Polaris-Thumbnail {
+  border-color: var(--color-brand-navy) !important;
+  box-shadow: 0 4px 12px rgba(3, 27, 79, 0.2) !important;
+}
+
+/* Stars styling */
+.stars {
+  color: var(--color-accent) !important;
+  font-size: 14px !important;
+  letter-spacing: 1px !important;
+}
+
+/* Coming soon badge */
+.comingSoonBadge {
+  background: var(--color-accent-light) !important;
+  color: var(--color-accent) !important;
+  border: 1px solid var(--color-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* Card Branding */
+.Polaris-Card {
+  border: 1px solid var(--color-gray-200) !important;
+  box-shadow: 0 2px 8px rgba(3, 27, 79, 0.1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.Polaris-Card:hover {
+  box-shadow: 0 4px 16px rgba(3, 27, 79, 0.15) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Text Branding */
+.Polaris-Text--heading2xl {
+  color: var(--color-brand-navy) !important;
+  font-weight: 700 !important;
+}
+
+.Polaris-Text--headingLg {
+  color: var(--color-brand-navy) !important;
+  font-weight: 600 !important;
+}
+
+.Polaris-Text--headingMd {
+  color: var(--color-brand-navy) !important;
+  font-weight: 600 !important;
+}
+
+.Polaris-Text--bodyLg {
+  color: var(--color-gray-700) !important;
+}
+
+.Polaris-Text--bodyMd {
+  color: var(--color-gray-600) !important;
+}
+
+.Polaris-Text--bodySm {
+  color: var(--color-gray-500) !important;
+}
+
+/* Box Branding */
+.Polaris-Box {
+  transition: all 0.3s ease !important;
+}
+
+/* Thumbnail Branding */
+.Polaris-Thumbnail {
+  border: 2px solid var(--color-gray-200) !important;
+  border-radius: var(--border-radius-200) !important;
+  transition: all 0.3s ease !important;
+}
+
+.Polaris-Thumbnail:hover {
+  border-color: var(--color-brand-navy) !important;
+  box-shadow: 0 4px 12px rgba(3, 27, 79, 0.2) !important;
+}
+
+/* InlineStack and BlockStack Branding */
+.Polaris-InlineStack {
+  gap: var(--space-400) !important;
+}
+
+.Polaris-BlockStack {
+  gap: var(--space-300) !important;
+}
+
+/* Page Branding */
+.Polaris-Page {
+  background: var(--color-gray-50) !important;
+}
+
+/* Surface Backgrounds */
+.Polaris-Card[data-polaris-card-background="bg-surface-secondary"] {
+  background: var(--color-gray-100) !important;
+  border: 1px solid var(--color-gray-200) !important;
+}
+
+/* Focus States */
+.Polaris-Button:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+}
+
+.Polaris-Card:focus-within {
+  border-color: var(--color-brand-navy) !important;
+  box-shadow: 0 0 0 2px rgba(3, 27, 79, 0.1) !important;
+}
+
+/* Hero Section Branding */
+.hero {
+  background: var(--gradient-primary) !important;
+  color: var(--color-brand-white) !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(3, 27, 79, 0.3) !important;
+}
+
+.hero .Polaris-Text {
+  color: var(--color-brand-white) !important;
+}
+
+.hero .Polaris-Text--heading2xl {
+  color: var(--color-brand-white) !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hero .Polaris-Text--bodyLg {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Disabled State Branding */
+.Polaris-Button:disabled {
+  background: var(--color-gray-200) !important;
+  border-color: var(--color-gray-300) !important;
+  color: var(--color-gray-500) !important;
+  cursor: not-allowed !important;
+  opacity: 0.6 !important;
+}
+
+/* Loading States */
+.Polaris-Button--loading {
+  background: var(--gradient-primary) !important;
+  color: var(--color-brand-white) !important;
+}
+
+/* Success States */
+.Polaris-Button--success {
+  background: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-brand-white) !important;
+}
+
+/* Error States */
+.Polaris-Button--destructive {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: var(--color-brand-white) !important;
+}
+
+/* Link Branding */
+.Polaris-Link {
+  color: var(--color-brand-navy) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+}
+
+.Polaris-Link:hover {
+  color: var(--color-accent) !important;
+  text-decoration: underline !important;
+}
+
+.Polaris-Link:focus {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--border-radius-200) !important;
+}
+
+/* Progress Bar Branding */
+.Polaris-ProgressBar {
+  background: var(--color-gray-200) !important;
+  border-radius: var(--border-radius-300) !important;
+  height: 12px !important;
+  overflow: hidden !important;
+}
+
+.Polaris-ProgressBar__Indicator {
+  background: var(--gradient-primary) !important;
+  border-radius: var(--border-radius-300) !important;
+  transition: width 0.3s ease !important;
+  box-shadow: 0 2px 4px rgba(3, 27, 79, 0.2) !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-color="highlight"] .Polaris-ProgressBar__Indicator {
+  background: var(--gradient-accent) !important;
+  box-shadow: 0 2px 4px rgba(247, 119, 9, 0.3) !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-color="success"] .Polaris-ProgressBar__Indicator {
+  background: var(--gradient-accent) !important;
+  box-shadow: 0 2px 4px rgba(247, 119, 9, 0.3) !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-color="critical"] .Polaris-ProgressBar__Indicator {
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%) !important;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.3) !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-color="warning"] .Polaris-ProgressBar__Indicator {
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%) !important;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3) !important;
+}
+
+/* Usage Overview Specific Styling */
+.usageOverview {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(3, 27, 79, 0.15) !important;
+}
+
+.usageOverview .Polaris-Text--headingLg {
+  color: var(--color-brand-white) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+.usageOverview .Polaris-Text--bodyMd {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.usageOverview .Polaris-Text--bodySm {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Progress Bar Container Styling */
+.usageOverview .Polaris-ProgressBar {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.usageOverview .Polaris-ProgressBar__Indicator {
+  background: var(--gradient-accent) !important;
+  box-shadow: 0 2px 8px rgba(247, 119, 9, 0.4) !important;
+  position: relative !important;
+}
+
+.usageOverview .Polaris-ProgressBar__Indicator::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%) !important;
+  animation: shimmer 2s infinite !important;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Usage Overview Metric Styling */
+.usageOverview .metricValue {
+  background: var(--gradient-accent) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 700 !important;
+  font-size: 2rem !important;
+}
+
+/* Compact Progress Bar in Header */
+.Polaris-ProgressBar[data-polaris-progress-bar-size="small"] {
+  height: 6px !important;
+  background: var(--color-gray-200) !important;
+  border-radius: var(--border-radius-200) !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-size="small"] .Polaris-ProgressBar__Indicator {
+  border-radius: var(--border-radius-200) !important;
+  transition: width 0.3s ease !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-size="small"][data-polaris-progress-bar-color="highlight"] .Polaris-ProgressBar__Indicator {
+  background: var(--gradient-accent) !important;
+  box-shadow: 0 1px 3px rgba(247, 119, 9, 0.3) !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-size="small"][data-polaris-progress-bar-color="warning"] .Polaris-ProgressBar__Indicator {
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%) !important;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.3) !important;
+}
+
+.Polaris-ProgressBar[data-polaris-progress-bar-size="small"][data-polaris-progress-bar-color="critical"] .Polaris-ProgressBar__Indicator {
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%) !important;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.3) !important;
+}
+
+/* Affiliate Program Styling */
+.Polaris-Card:has(.Polaris-Text:contains("Your Affiliate Program")) {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(3, 27, 79, 0.2) !important;
+}
+
+.Polaris-Card:has(.Polaris-Text:contains("Your Affiliate Program")) .Polaris-Text--headingLg {
+  color: var(--color-brand-white) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+.Polaris-Card:has(.Polaris-Text:contains("Your Affiliate Program")) .Polaris-Text--bodyMd {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.Polaris-Card:has(.Polaris-Text:contains("Your Affiliate Program")) .Polaris-Button--primary {
+  background: var(--gradient-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-brand-white) !important;
+  box-shadow: 0 4px 12px rgba(247, 119, 9, 0.4) !important;
+}
+
+/* Affiliate Link Box Styling */
+.Polaris-Card:has(.Polaris-Text:contains("Your Affiliate Link")) {
+  background: var(--color-gray-50) !important;
+  border: 2px solid var(--color-brand-navy) !important;
+  box-shadow: 0 2px 8px rgba(3, 27, 79, 0.1) !important;
+}
+
+.Polaris-Card:has(.Polaris-Text:contains("Your Affiliate Link")) .Polaris-Box {
+  background: var(--color-brand-white) !important;
+  border: 1px solid var(--color-gray-300) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.Polaris-Card:has(.Polaris-Text:contains("Your Affiliate Link")) .Polaris-Text--bodyMd {
+  color: var(--color-brand-navy) !important;
+  font-weight: 500 !important;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+}
+
+/* Affiliate Metrics Styling */
+.Polaris-Card:has(.Polaris-Text:contains("Lifetime Commission")) .metricValue,
+.Polaris-Card:has(.Polaris-Text:contains("Total Earned")) .metricValue,
+.Polaris-Card:has(.Polaris-Text:contains("Referrals")) .metricValue {
+  background: var(--gradient-accent) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 700 !important;
+}
+
 :root {
   /* Moon Bundles Brand Colors */
   --color-brand-navy: #031b4f;
   --color-brand-orange: #f77709;
   --color-brand-blue: #465585;
   --color-brand-white: #ffffff;
+  
+  /* Additional Brand Colors */
+  --color-accent: var(--color-brand-orange);
+  --color-accent-light: #fef3e7;
+  --color-primary: var(--color-brand-navy);
+  --color-secondary: var(--color-brand-blue);
+  
+  /* Gray Scale */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  
+  /* Spacing */
+  --space-200: 0.5rem;
+  --space-300: 0.75rem;
+  --space-400: 1rem;
+  --space-500: 1.25rem;
+  
+  /* Border Radius */
+  --border-radius-200: 0.375rem;
+  --border-radius-300: 0.5rem;
   
   /* Derived Colors */
   --color-primary-start: #031b4f;
@@ -806,5 +1318,836 @@
   .offerCard {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* Unique Affiliate Program Styling */
+.affiliateHero {
+  /* Keep default background - no custom background */
+}
+
+
+.affiliateIcon {
+  background: var(--gradient-accent) !important;
+  border-radius: 50% !important;
+  width: 60px !important;
+  height: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 16px rgba(247, 119, 9, 0.4) !important;
+}
+
+.affiliateTitle {
+  color: var(--color-brand-navy) !important;
+  font-weight: 700 !important;
+}
+
+.affiliateSubtitle {
+  color: var(--color-gray-600) !important;
+  font-weight: 500 !important;
+}
+
+.affiliateButton {
+  background: var(--gradient-accent) !important;
+  border: none !important;
+  color: var(--color-brand-white) !important;
+  box-shadow: 0 4px 16px rgba(247, 119, 9, 0.4) !important;
+  font-weight: 600 !important;
+}
+
+.affiliateLinkCard {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+}
+
+.linkTitle {
+  color: var(--color-brand-navy) !important;
+  font-weight: 600 !important;
+}
+
+.linkContainer {
+  background: var(--color-gray-50) !important;
+  border: 2px solid var(--color-brand-navy) !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  position: relative !important;
+}
+
+.affiliateLink {
+  color: var(--color-brand-navy) !important;
+  font-weight: 500 !important;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+  word-break: break-all !important;
+}
+
+.linkDescription {
+  color: var(--color-gray-600) !important;
+  font-style: italic !important;
+}
+
+.actionButton {
+  background: var(--color-brand-white) !important;
+  border: 2px solid var(--color-brand-navy) !important;
+  color: var(--color-brand-navy) !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.actionButton:hover {
+  background: var(--color-brand-navy) !important;
+  color: var(--color-brand-white) !important;
+  transform: translateY(-2px) !important;
+}
+
+.metricCard {
+  transition: all 0.3s ease !important;
+}
+
+.metricCard:hover {
+  transform: translateY(-4px) !important;
+}
+
+.commissionValue {
+  background: var(--gradient-accent) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 800 !important;
+}
+
+.earningsValue {
+  background: var(--gradient-primary) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 800 !important;
+}
+
+.referralsValue {
+  background: var(--gradient-accent) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 800 !important;
+}
+
+/* Collage Design Styling */
+.collageContainer {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-brand-white) 100%) !important;
+  border-radius: 24px !important;
+  padding: 40px !important;
+  margin: 0 !important;
+}
+
+.collageIcon {
+  background: var(--gradient-accent) !important;
+  border-radius: 50% !important;
+  width: 80px !important;
+  height: 80px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 8px 32px rgba(247, 119, 9, 0.4) !important;
+  animation: float 3s ease-in-out infinite !important;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.collageTitle {
+  color: var(--color-brand-navy) !important;
+  font-weight: 900 !important;
+  font-size: 2.5rem !important;
+  letter-spacing: -1px !important;
+  text-shadow: 0 2px 4px rgba(3, 27, 79, 0.1) !important;
+}
+
+.collageSubtitle {
+  color: var(--color-gray-600) !important;
+  font-weight: 500 !important;
+  font-size: 1.2rem !important;
+  text-align: center !important;
+}
+
+.collageGrid {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr 1fr !important;
+  grid-template-rows: 1fr 1fr !important;
+  gap: 20px !important;
+  height: 500px !important;
+  position: relative !important;
+}
+
+.collageItem1 {
+  grid-column: 1 / 2 !important;
+  grid-row: 1 / 3 !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.collageItem2 {
+  grid-column: 2 / 4 !important;
+  grid-row: 1 / 2 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  transform: translateY(-10px) !important;
+}
+
+.collageItem3 {
+  grid-column: 2 / 4 !important;
+  grid-row: 2 / 3 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  transform: translateY(10px) !important;
+}
+
+.featuredCollageCard {
+  background: linear-gradient(135deg, var(--color-brand-navy) 0%, var(--color-brand-blue) 50%, var(--color-accent) 100%) !important;
+  border: none !important;
+  box-shadow: 0 20px 60px rgba(3, 27, 79, 0.3) !important;
+  border-radius: 24px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  height: 100% !important;
+  transform: rotate(-2deg) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.featuredCollageCard:hover {
+  transform: rotate(0deg) scale(1.02) !important;
+  box-shadow: 0 30px 80px rgba(3, 27, 79, 0.4) !important;
+}
+
+.featuredCollageCard::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -50% !important;
+  width: 200% !important;
+  height: 200% !important;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%) !important;
+  animation: shimmer 3s ease-in-out infinite !important;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.mediumCollageCard {
+  background: var(--color-brand-white) !important;
+  border: 2px solid var(--color-accent) !important;
+  box-shadow: 0 15px 40px rgba(247, 119, 9, 0.2) !important;
+  border-radius: 20px !important;
+  height: 100% !important;
+  transform: rotate(1deg) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.mediumCollageCard:hover {
+  transform: rotate(0deg) scale(1.05) !important;
+  box-shadow: 0 20px 50px rgba(247, 119, 9, 0.3) !important;
+}
+
+.smallCollageCard {
+  background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-brand-white) 100%) !important;
+  border: 1px solid var(--color-gray-200) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 16px !important;
+  height: 100% !important;
+  transform: rotate(-1deg) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.smallCollageCard:hover {
+  transform: rotate(0deg) scale(1.03) !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.boldCollageCard {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-brand-blue) 100%) !important;
+  border: none !important;
+  box-shadow: 0 15px 40px rgba(247, 119, 9, 0.3) !important;
+  border-radius: 20px !important;
+  height: 100% !important;
+  transform: rotate(2deg) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.boldCollageCard:hover {
+  transform: rotate(0deg) scale(1.05) !important;
+  box-shadow: 0 20px 50px rgba(247, 119, 9, 0.4) !important;
+}
+
+.boldCollageCard::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%) !important;
+  animation: shimmer 3s ease-in-out infinite !important;
+}
+
+.collageLogo {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.3s ease !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  padding: 12px !important;
+}
+
+.collageLogoSmall {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.3s ease !important;
+  background: var(--color-gray-50) !important;
+  padding: 8px !important;
+}
+
+.collageName {
+  color: var(--color-brand-white) !important;
+  font-weight: 800 !important;
+  font-size: 1.5rem !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.mediumCollageCard .collageName,
+.smallCollageCard .collageName {
+  color: var(--color-brand-navy) !important;
+  text-shadow: none !important;
+}
+
+.collageCategory {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  letter-spacing: 1px !important;
+}
+
+.mediumCollageCard .collageCategory,
+.smallCollageCard .collageCategory {
+  color: var(--color-accent) !important;
+  background: var(--color-accent-light) !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  display: inline-block !important;
+}
+
+.collageDescription {
+  color: rgba(255, 255, 255, 0.9) !important;
+  line-height: 1.6 !important;
+  font-size: 1rem !important;
+}
+
+.mediumCollageCard .collageDescription,
+.smallCollageCard .collageDescription {
+  color: var(--color-gray-600) !important;
+}
+
+.collageTag {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 20px !important;
+  padding: 6px 12px !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.collageTag:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.collageBadge {
+  background: var(--gradient-accent) !important;
+  color: var(--color-brand-white) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  padding: 6px 12px !important;
+  border-radius: 16px !important;
+  animation: pulse 2s ease-in-out infinite !important;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.ratingCollage {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px !important;
+  padding: 8px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.collageButton {
+  font-weight: 700 !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.collageButton:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+
+/* Plan Display Styling */
+.planCard {
+  background: linear-gradient(135deg, var(--color-brand-navy) 0%, var(--color-brand-blue) 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 32px rgba(3, 27, 79, 0.2) !important;
+  border-radius: 16px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.planCard::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%) !important;
+  animation: shimmer 3s ease-in-out infinite !important;
+}
+
+.planTitle {
+  color: var(--color-brand-white) !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+.planBadge {
+  background: var(--gradient-accent) !important;
+  color: var(--color-brand-white) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  font-size: 10px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  padding: 4px 8px !important;
+  border-radius: 12px !important;
+  animation: glow 2s ease-in-out infinite alternate !important;
+}
+
+.planPrice {
+  color: var(--color-brand-white) !important;
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.upgradeButton {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: var(--color-brand-white) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.upgradeButton:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2) !important;
+}
+
+.planDescription {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Usage Card Styling */
+.usageCard {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+}
+
+.usageTitle {
+  color: var(--color-brand-white) !important;
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Polaris ProgressBar Styling */
+.Polaris-ProgressBar {
+  height: 4px !important;
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+.Polaris-ProgressBar__Indicator {
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-brand-blue) 100%) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 0 8px rgba(247, 119, 9, 0.6) !important;
+  transition: all 0.3s ease !important;
+}
+
+.Polaris-ProgressBar__Indicator::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%) !important;
+  border-radius: 2px !important;
+  animation: sharpShimmer 1.8s ease-in-out infinite !important;
+}
+
+@keyframes sharpShimmer {
+  0% { 
+    transform: translateX(-100%) !important;
+    opacity: 0 !important;
+  }
+  50% { 
+    opacity: 1 !important;
+  }
+  100% { 
+    transform: translateX(100%) !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Equal Box Styling */
+.equalBox {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 650px !important;
+}
+
+.equalBox .Polaris-Card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.equalBox .Polaris-BlockStack {
+  height: 100% !important;
+  justify-content: space-between !important;
+}
+
+/* Affiliate Program Styling */
+.affiliateCard {
+  background: var(--color-brand-white) !important;
+  border: 1px solid var(--color-gray-200) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  border-radius: 16px !important;
+  transition: all 0.3s ease !important;
+  height: 100% !important;
+}
+
+.affiliateCard:hover {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 8px 32px rgba(247, 119, 9, 0.15) !important;
+}
+
+.affiliateIcon {
+  background: var(--gradient-accent) !important;
+  border-radius: 50% !important;
+  width: 50px !important;
+  height: 50px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 16px rgba(247, 119, 9, 0.3) !important;
+  animation: float 3s ease-in-out infinite !important;
+}
+
+.affiliateTitle {
+  color: var(--color-brand-navy) !important;
+  font-weight: 700 !important;
+  font-size: 1.25rem !important;
+  letter-spacing: -0.5px !important;
+}
+
+.affiliateSubtitle {
+  color: var(--color-gray-600) !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+}
+
+.affiliateButton {
+  background: var(--gradient-accent) !important;
+  color: var(--color-brand-white) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 0.5px !important;
+}
+
+.affiliateButton:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(247, 119, 9, 0.4) !important;
+}
+
+.affiliateLinkCard {
+  background: var(--color-gray-50) !important;
+  border: 1px solid var(--color-gray-200) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+}
+
+.linkTitle {
+  color: var(--color-brand-navy) !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+}
+
+.linkContainer {
+  background: var(--color-brand-white) !important;
+  border: 1px solid var(--color-gray-200) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  transition: all 0.3s ease !important;
+}
+
+.linkContainer:hover {
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent-light) !important;
+}
+
+.affiliateLink {
+  color: var(--color-brand-navy) !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  word-break: break-all !important;
+}
+
+.linkDescription {
+  color: var(--color-gray-600) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+}
+
+.actionButton {
+  background: var(--color-gray-100) !important;
+  border: 1px solid var(--color-gray-200) !important;
+  color: var(--color-brand-navy) !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.actionButton:hover {
+  background: var(--color-accent-light) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+  transform: translateY(-1px) !important;
+}
+
+.metricCard {
+  transition: all 0.3s ease !important;
+}
+
+.metricCard:hover {
+  transform: translateY(-2px) !important;
+}
+
+.commissionValue {
+  color: var(--color-accent) !important;
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+}
+
+.earningsValue {
+  color: var(--color-brand-navy) !important;
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+}
+
+.referralsValue {
+  color: var(--color-brand-blue) !important;
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+}
+
+/* Upcoming Features Styling */
+.upcomingCard {
+  background: linear-gradient(135deg, var(--color-brand-navy) 0%, var(--color-brand-blue) 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 32px rgba(3, 27, 79, 0.2) !important;
+  border-radius: 16px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  height: 100% !important;
+}
+
+.upcomingCard:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 40px rgba(3, 27, 79, 0.3) !important;
+}
+
+.upcomingCard::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%) !important;
+  animation: shimmer 3s ease-in-out infinite !important;
+}
+
+.upcomingIcon {
+  background: var(--gradient-accent) !important;
+  border-radius: 50% !important;
+  width: 50px !important;
+  height: 50px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 16px rgba(247, 119, 9, 0.4) !important;
+  animation: float 3s ease-in-out infinite !important;
+}
+
+.upcomingTitle {
+  color: var(--color-brand-white) !important;
+  font-weight: 700 !important;
+  font-size: 1.25rem !important;
+  letter-spacing: -0.5px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.upcomingSubtitle {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+}
+
+.roadmapButton {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: var(--color-brand-white) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 0.5px !important;
+}
+
+.roadmapButton:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2) !important;
+}
+
+.featuresCard {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(10px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.featuresTitle {
+  color: var(--color-brand-white) !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.featureIcon {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+}
+
+.featureIcon:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: scale(1.1) !important;
+}
+
+.upcomingValue {
+  color: var(--color-brand-white) !important;
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Performance Statistics Styling */
+.performanceCard {
+  border-top: 3px solid var(--color-accent) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(247, 119, 9, 0.1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.performanceCard:hover {
+  box-shadow: 0 8px 32px rgba(247, 119, 9, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .collageGrid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto auto !important;
+    height: auto !important;
+  }
+  
+  .collageItem1,
+  .collageItem2,
+  .collageItem3 {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    transform: none !important;
+  }
+  
+  .featuredCollageCard,
+  .mediumCollageCard,
+  .smallCollageCard {
+    transform: none !important;
   }
 }
