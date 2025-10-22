@@ -35,12 +35,12 @@ export default function Dashboard() {
 
   return (
     <Page fullWidth>
-      <BlockStack gap="500">
+      <BlockStack gap="300">
         {/* Header Row: Greeting + Hero */}
-        <InlineStack gap="400" wrap={false}>
+        <InlineStack gap="200" wrap={false}>
           {/* Greeting Section */}
           <Card>
-            <BlockStack gap="200">
+            <BlockStack gap="100">
               <Text as="h2" variant="headingLg">
                 Hi, {shopName}! 👋
               </Text>
@@ -80,8 +80,8 @@ export default function Dashboard() {
           {/* Hero Section */}
           <Box width="100%">
             <Card className={styles.hero}>
-              <BlockStack gap="200">
-                <Text as="h1" variant="heading2xl" alignment="center">
+              <BlockStack gap="100">
+                <Text as="h1" variant="headingLg" alignment="center">
                   Maximize Your Revenue Across the Customer Journey
                 </Text>
                 <Text as="p" variant="bodyLg" alignment="center">
@@ -89,9 +89,9 @@ export default function Dashboard() {
                 </Text>
                 
                 {/* Usage Progress Bar */}
-                <Box paddingBlockStart="400">
+                <Box paddingBlockStart="200">
                   <Card background="bg-surface" className={styles.usageCard}>
-                    <BlockStack gap="300">
+                    <BlockStack gap="200">
                       <InlineStack align="space-between" blockAlign="center">
                         <Text as="p" variant="bodyMd" fontWeight="semibold" className={styles.usageTitle}>
                           Usage: ${usageData.currentRevenue.toFixed(2)}/{usageData.planLimit === Infinity ? '∞' : `$${usageData.planLimit.toLocaleString()}`}
@@ -116,84 +116,18 @@ export default function Dashboard() {
           </Box>
         </InlineStack>
 
-        {/* Performance Overview Section */}
-        <Card className={styles.performanceCard}>
-          <BlockStack gap="400">
-            <Text as="h2" variant="headingLg" alignment="center">
-              Performance Statistics
-            </Text>
-            
-            <InlineStack gap="400" wrap={false}>
-              <Box width="100%">
-                <Card background="bg-surface-secondary">
-                  <BlockStack gap="200" align="center">
-                    <Text as="p" variant="heading2xl" fontWeight="bold" className={styles.metricValue}>
-                      $10,840
-                    </Text>
-                    <Text as="p" variant="bodyMd" tone="subdued">
-                      Total Revenue Generated
-                    </Text>
-                    <Badge tone="success" className={styles.metricTrend}>↑ 24% vs last month</Badge>
-                  </BlockStack>
-                </Card>
-              </Box>
-
-              <Box width="100%">
-                <Card background="bg-surface-secondary">
-                  <BlockStack gap="200" align="center">
-                    <Text as="p" variant="heading2xl" fontWeight="bold" className={styles.metricValue}>
-                      30.2%
-                    </Text>
-                    <Text as="p" variant="bodyMd" tone="subdued">
-                      Average AOV Increase
-                    </Text>
-                    <Badge tone="success" className={styles.metricTrend}>↑ 5.3% vs last month</Badge>
-                  </BlockStack>
-                </Card>
-              </Box>
-
-              <Box width="100%">
-                <Card background="bg-surface-secondary">
-                  <BlockStack gap="200" align="center">
-                    <Text as="p" variant="heading2xl" fontWeight="bold" className={styles.metricValue}>
-                      2,847
-                    </Text>
-                    <Text as="p" variant="bodyMd" tone="subdued">
-                      Customers Converted
-                    </Text>
-                    <Badge tone="success" className={styles.metricTrend}>↑ 18% vs last month</Badge>
-                  </BlockStack>
-                </Card>
-              </Box>
-
-              <Box width="100%">
-                <Card background="bg-surface-secondary">
-                  <BlockStack gap="200" align="center">
-                    <Text as="p" variant="heading2xl" fontWeight="bold" className={styles.metricValue}>
-                      68%
-                    </Text>
-                    <Text as="p" variant="bodyMd" tone="subdued">
-                      Offer Acceptance Rate
-                    </Text>
-                    <Badge tone="success" className={styles.metricTrend}>↑ 3% vs last month</Badge>
-                  </BlockStack>
-                </Card>
-              </Box>
-            </InlineStack>
-          </BlockStack>
-        </Card>
 
         {/* Funnel Stages Section */}
-        <BlockStack gap="400">
+        <BlockStack gap="300">
           <Text as="h2" variant="headingLg" alignment="center">
             Revenue Optimization Stages
           </Text>
 
-          <InlineStack gap="400" wrap={false}>
+          <InlineStack gap="200" wrap={false}>
             {/* Stage 1: Before Add to Cart */}
             <Box width="100%">
               <Card>
-                <BlockStack gap="400">
+                <BlockStack gap="300">
                   <Card background="bg-surface-secondary">
                     <BlockStack gap="300">
                       <InlineStack align="space-between" blockAlign="start">
@@ -217,101 +151,45 @@ export default function Dashboard() {
                       <Text as="p" variant="bodyMd" tone="subdued">
                 Capture customer interest with compelling bundles and offers on product pages
                       </Text>
+                      <Box paddingBlockStart="200">
+                        <InlineStack gap="200">
+                          <Button variant="primary" size="slim" onClick={() => alert('Create new bundle')}>
+                            + New Bundle
+                          </Button>
+                          <Button size="slim" onClick={() => alert('View all bundles')}>
+                            View All
+                          </Button>
+                          <Button variant="secondary" size="slim" onClick={() => alert('View analytics for bundles')}>
+                            Analytics
+                          </Button>
+                        </InlineStack>
+                      </Box>
                     </BlockStack>
                   </Card>
 
                   <BlockStack gap="300">
-                    {/* Bundles */}
-                    <Card background="bg-surface-secondary">
-                      <InlineStack gap="300" align="start">
-                        <Box background="bg-surface" padding="300" borderRadius="200">
-                          <Text as="p" variant="headingLg">📦</Text>
-                        </Box>
-                        <BlockStack gap="200">
-                          <Text as="h4" variant="bodyLg" fontWeight="semibold">
-                            Bundles
-                          </Text>
-                          <InlineStack gap="200" align="start">
-                            <Badge>5 active</Badge>
-                            <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
-                              $2,450
-                            </Text>
+                        {/* Bundles */}
+                        <Card background="bg-surface-secondary">
+                          <InlineStack gap="300" align="start">
+                            <Box background="bg-surface" padding="300" borderRadius="200">
+                              <Text as="p" variant="headingLg">📦</Text>
+                            </Box>
+                            <BlockStack gap="200">
+                              <Text as="h4" variant="bodyLg" fontWeight="semibold">
+                                Bundles with gifts and discounts
+                              </Text>
+                              <InlineStack gap="200" align="start">
+                                <Badge>5 active</Badge>
+                                <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
+                                  $2,450
+                                </Text>
+                              </InlineStack>
+                            </BlockStack>
                           </InlineStack>
-                        </BlockStack>
-                      </InlineStack>
-                    </Card>
+                        </Card>
 
-                    {/* Free Gifts */}
-                    <Card background="bg-surface-secondary">
-                      <InlineStack gap="300" align="start">
-                        <Box background="bg-surface" padding="300" borderRadius="200">
-                          <Text as="p" variant="headingLg">🎁</Text>
-                        </Box>
-                        <BlockStack gap="200">
-                          <Text as="h4" variant="bodyLg" fontWeight="semibold">
-                            Free Gifts
-                          </Text>
-                          <InlineStack gap="200" align="start">
-                            <Badge>3 active</Badge>
-                            <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
-                              $890
-                            </Text>
-                          </InlineStack>
-                        </BlockStack>
-                      </InlineStack>
-                    </Card>
-
-                    {/* Add-ons */}
-                    <Card background="bg-surface-secondary">
-                      <InlineStack gap="300" align="start">
-                        <Box background="bg-surface" padding="300" borderRadius="200">
-                          <Text as="p" variant="headingLg">➕</Text>
-                        </Box>
-                        <BlockStack gap="200">
-                          <Text as="h4" variant="bodyLg" fontWeight="semibold">
-                            Add-ons
-                          </Text>
-                          <InlineStack gap="200" align="start">
-                            <Badge>2 active</Badge>
-                            <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
-                              $650
-                            </Text>
-                          </InlineStack>
-                        </BlockStack>
-                      </InlineStack>
-                    </Card>
-
-                    {/* Quantity Breaks */}
-                    <Card background="bg-surface-secondary">
-                      <InlineStack gap="300" align="start">
-                        <Box background="bg-surface" padding="300" borderRadius="200">
-                          <Text as="p" variant="headingLg">📊</Text>
-                        </Box>
-                        <BlockStack gap="200">
-                          <Text as="h4" variant="bodyLg" fontWeight="semibold">
-                            Quantity Breaks
-                          </Text>
-                          <InlineStack gap="200" align="start">
-                            <Badge>2 active</Badge>
-                            <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
-                              $1,200
-                            </Text>
-                          </InlineStack>
-                        </BlockStack>
-                      </InlineStack>
-                    </Card>
                   </BlockStack>
 
-                  <Box paddingBlockStart="400">
-                    <InlineStack gap="200">
-                      <Button variant="primary" onClick={() => alert('Create new bundle')}>
-                  + New Bundle
-                      </Button>
-                      <Button onClick={() => alert('View all bundles')}>
-                  View All
-                      </Button>
-                    </InlineStack>
-                  </Box>
                 </BlockStack>
               </Card>
             </Box>
@@ -319,14 +197,14 @@ export default function Dashboard() {
             {/* Stage 2: Cart - COMING SOON */}
             <Box width="100%">
               <Card>
-                <BlockStack gap="400">
+                <BlockStack gap="300">
                   <Card background="bg-surface-secondary">
                     <BlockStack gap="300">
                       <InlineStack align="space-between" blockAlign="start">
                         <BlockStack gap="200">
                           <Badge tone="attention" className={styles.stageBadge}>Stage 2 - INCOMING</Badge>
                           <Text as="h3" variant="headingMd">
-                            Cart Page
+                            In Cart (Drawer)
                           </Text>
                         </BlockStack>
                         <Box className={`${styles.aovMetric} ${styles.aovMetricDisabled}`} padding="300" borderRadius="200">
@@ -344,13 +222,26 @@ export default function Dashboard() {
                         Increase cart value with strategic upsells and cross-sells in the cart drawer
                       </Text>
                       <Box paddingBlockStart="200">
+                        <InlineStack gap="200">
+                          <Button variant="primary" size="slim" disabled onClick={() => alert('Create new cart offer')}>
+                            + New Cart Offer
+                          </Button>
+                          <Button size="slim" disabled onClick={() => alert('View all cart offers')}>
+                  View All
+                          </Button>
+                          <Button variant="secondary" size="slim" disabled onClick={() => alert('View analytics for cart offers')}>
+                            Analytics
+                          </Button>
+                        </InlineStack>
+                      </Box>
+                      <Box paddingBlockStart="200">
                         <Badge tone="warning" className={styles.comingSoonBadge}>Coming Soon</Badge>
                       </Box>
                     </BlockStack>
                   </Card>
 
                   <Card background="bg-surface-secondary">
-                    <BlockStack gap="400">
+                    <BlockStack gap="300">
                       <InlineStack gap="300" align="center" blockAlign="center">
                         <Text as="p" variant="heading2xl">🛒</Text>
                         <Text as="h3" variant="headingMd" fontWeight="bold">
@@ -369,10 +260,6 @@ export default function Dashboard() {
                         </InlineStack>
                         <InlineStack gap="200" align="start">
                           <Badge tone="success">✓</Badge>
-                          <Text as="p" variant="bodyMd">Order Bumps</Text>
-                        </InlineStack>
-                        <InlineStack gap="200" align="start">
-                          <Badge tone="success">✓</Badge>
                           <Text as="p" variant="bodyMd">Progressive Discounts</Text>
                         </InlineStack>
                       </BlockStack>
@@ -385,24 +272,14 @@ export default function Dashboard() {
                     </BlockStack>
                   </Card>
 
-                  <Box paddingBlockStart="400">
-                    <InlineStack gap="200">
-                      <Button variant="primary" disabled>
-                  + New Cart Offer
-                      </Button>
-                      <Button disabled>
-                  View All
-                      </Button>
-                    </InlineStack>
-                  </Box>
                 </BlockStack>
               </Card>
             </Box>
 
-          {/* Stage 3: After Add to Cart */}
+            {/* Stage 3: After Add to Cart */}
             <Box width="100%">
               <Card>
-                <BlockStack gap="400">
+                <BlockStack gap="300">
                   <Card background="bg-surface-secondary">
                     <BlockStack gap="300">
                       <InlineStack align="space-between" blockAlign="start">
@@ -426,6 +303,19 @@ export default function Dashboard() {
                       <Text as="p" variant="bodyMd" tone="subdued">
                 Maximize revenue with post-purchase upsells and thank you page offers
                       </Text>
+                      <Box paddingBlockStart="200">
+                        <InlineStack gap="200">
+                          <Button variant="primary" size="slim" onClick={() => alert('Create new offer')}>
+                            + New Offer
+                          </Button>
+                          <Button size="slim" onClick={() => alert('View all offers')}>
+                            View All
+                          </Button>
+                          <Button variant="secondary" size="slim" onClick={() => alert('View analytics for offers')}>
+                            Analytics
+                          </Button>
+                        </InlineStack>
+                      </Box>
                     </BlockStack>
                   </Card>
 
@@ -471,28 +361,19 @@ export default function Dashboard() {
                     </Card>
                   </BlockStack>
 
-                  <Box paddingBlockStart="400">
-                    <InlineStack gap="200">
-                      <Button variant="primary" onClick={() => alert('Create new offer')}>
-                  + New Offer
-                      </Button>
-                      <Button onClick={() => alert('View all offers')}>
-                  View All
-                      </Button>
-                    </InlineStack>
-                  </Box>
                 </BlockStack>
               </Card>
             </Box>
           </InlineStack>
         </BlockStack>
 
+
         {/* Affiliate Program & Upcoming Features Section */}
-        <InlineStack gap="400" wrap={false}>
+        <InlineStack gap="200" wrap={false}>
           {/* Affiliate Program - 50% */}
           <Box width="100%" className={styles.equalBox}>
             <Card className={styles.affiliateCard}>
-              <BlockStack gap="400">
+              <BlockStack gap="300">
                 <InlineStack align="space-between" blockAlign="start">
                   <BlockStack gap="200">
                     <InlineStack gap="200" align="start">
@@ -542,44 +423,6 @@ export default function Dashboard() {
                   </BlockStack>
                 </Card>
 
-                <InlineStack gap="200" wrap={false}>
-                  <Box width="100%" className={styles.metricCard}>
-                    <Card background="bg-surface-secondary">
-                      <BlockStack gap="200" align="center">
-                        <Text as="p" variant="headingLg" fontWeight="bold" className={styles.commissionValue}>
-                          50%
-                        </Text>
-                        <Text as="p" variant="bodySm" tone="subdued">
-                          Lifetime Commission
-                        </Text>
-                      </BlockStack>
-                    </Card>
-                  </Box>
-                  <Box width="100%" className={styles.metricCard}>
-                    <Card background="bg-surface-secondary">
-                      <BlockStack gap="200" align="center">
-                        <Text as="p" variant="headingLg" fontWeight="bold" className={styles.earningsValue}>
-                          $0.00
-                        </Text>
-                        <Text as="p" variant="bodySm" tone="subdued">
-                          Total Earned
-                        </Text>
-                      </BlockStack>
-                    </Card>
-                  </Box>
-                  <Box width="100%" className={styles.metricCard}>
-                    <Card background="bg-surface-secondary">
-                      <BlockStack gap="200" align="center">
-                        <Text as="p" variant="headingLg" fontWeight="bold" className={styles.referralsValue}>
-                          0
-                        </Text>
-                        <Text as="p" variant="bodySm" tone="subdued">
-                          Referrals
-                        </Text>
-                      </BlockStack>
-                    </Card>
-                  </Box>
-                </InlineStack>
               </BlockStack>
             </Card>
           </Box>
@@ -587,7 +430,7 @@ export default function Dashboard() {
           {/* Upcoming Features - 50% */}
           <Box width="100%" className={styles.equalBox}>
             <Card className={styles.upcomingCard}>
-              <BlockStack gap="400">
+              <BlockStack gap="300">
                 <InlineStack align="space-between" blockAlign="start">
                   <BlockStack gap="200">
                     <InlineStack gap="200" align="start">
@@ -605,7 +448,7 @@ export default function Dashboard() {
                     </InlineStack>
                   </BlockStack>
                   <Box paddingBlockStart="200">
-                    <Button variant="secondary" size="slim" className={styles.roadmapButton}>
+                    <Button variant="primary" size="slim" className={styles.affiliateButton}>
                       View Roadmap
                     </Button>
                   </Box>
@@ -647,77 +490,49 @@ export default function Dashboard() {
                   </BlockStack>
                 </Card>
 
-                <InlineStack gap="200" wrap={false}>
-                  <Box width="100%" className={styles.metricCard}>
-                    <Card background="bg-surface-secondary">
-                      <BlockStack gap="200" align="center">
-                        <Text as="p" variant="headingLg" fontWeight="bold" className={styles.upcomingValue}>
-                          Q1 2025
-                        </Text>
-                        <Text as="p" variant="bodySm" tone="subdued">
-                          Release Date
-                        </Text>
-                      </BlockStack>
-                    </Card>
-                  </Box>
-                  <Box width="100%" className={styles.metricCard}>
-                    <Card background="bg-surface-secondary">
-                      <BlockStack gap="200" align="center">
-                        <Text as="p" variant="headingLg" fontWeight="bold" className={styles.upcomingValue}>
-                          3
-                        </Text>
-                        <Text as="p" variant="bodySm" tone="subdued">
-                          New Features
-                        </Text>
-                      </BlockStack>
-                    </Card>
-                  </Box>
-                  <Box width="100%" className={styles.metricCard}>
-                    <Card background="bg-surface-secondary">
-                      <BlockStack gap="200" align="center">
-                        <Text as="p" variant="headingLg" fontWeight="bold" className={styles.upcomingValue}>
-                          Beta
-                        </Text>
-                        <Text as="p" variant="bodySm" tone="subdued">
-                          Status
-                        </Text>
-                      </BlockStack>
-                    </Card>
-                  </Box>
-                </InlineStack>
               </BlockStack>
             </Card>
           </Box>
         </InlineStack>
 
-        {/* Preferred Partners Section - Collage Design */}
-        <Box className={styles.collageContainer} style={{ marginTop: '0' }}>
-          <BlockStack gap="600">
-            {/* Collage Header */}
-            <InlineStack align="center" blockAlign="center" gap="400">
-              <Box className={styles.collageIcon}>
-                <Text as="p" variant="heading2xl">🎨</Text>
+        {/* Creative Partners Section - Modern Layout */}
+        <Box className={styles.partnersContainer}>
+          <BlockStack gap="300">
+            {/* Partners Header */}
+            <InlineStack align="start" blockAlign="start" gap="200">
+              <Box className={styles.partnersIcon}>
+                <Text as="p" variant="headingLg">🚀</Text>
               </Box>
-              <BlockStack gap="200" align="center">
-                <Text as="h2" variant="headingLg" className={styles.collageTitle}>
-                  Creative Partners
+              <BlockStack gap="100" align="start">
+                <Text as="h2" variant="headingLg" className={styles.partnersTitle}>
+                  Power Your Store
                 </Text>
-                <Text as="p" variant="bodyMd" className={styles.collageSubtitle}>
-                  Handpicked apps that work beautifully together
+                <Text as="p" variant="bodySm" className={styles.partnersSubtitle}>
+                  Essential apps that supercharge your Moon Bundle experience
                 </Text>
               </BlockStack>
             </InlineStack>
 
-            {/* Collage Grid */}
-            <Box className={styles.collageGrid}>
-              {/* Featured Partner - Large Card */}
+            {/* Partners Grid */}
+            <Box className={styles.partnersGrid}>
+              {/* Featured Partner - Large Card with Banner */}
               <Box className={styles.collageItem1}>
-                <Card className={styles.featuredCollageCard}>
-                  <BlockStack gap="400">
-                    <InlineStack align="space-between" blockAlign="start">
+                <Card className={styles.featuredPartnerCard}>
+                  <BlockStack gap="0">
+                    {/* Banner Image */}
+                    <Box className={styles.bannerContainer}>
+                      <img 
+                        src="https://moonbundle.beyondagency.store/assets/banniere-sav-B_ruKNTc.jpg" 
+                        alt="Onially Customer Service Banner"
+                        className={styles.bannerImage}
+                      />
+                    </Box>
+                    
+                    {/* Content Section */}
+                    <Box padding="400">
                       <BlockStack gap="300">
-                        <InlineStack gap="300" align="start">
-                          <Box className={styles.collageLogo}>
+                        <InlineStack gap="300" align="start" blockAlign="center">
+                          <Box className={styles.partnerLogo}>
                             <Thumbnail
                               source="https://www.onially.com/cdn/shop/files/Logo_Onially_noir.png"
                   alt="Onially"
@@ -725,48 +540,51 @@ export default function Dashboard() {
                             />
                           </Box>
                           <BlockStack gap="200">
-                            <InlineStack gap="200" align="start">
-                              <Text as="h3" variant="headingLg" className={styles.collageName}>
+                            <InlineStack gap="200" align="start" blockAlign="center">
+                              <Text as="h3" variant="headingLg" className={styles.partnerName}>
                                 Onially
                               </Text>
-                              <Badge tone="success" className={styles.collageBadge}>Featured</Badge>
+                              <Badge tone="success" className={styles.featuredBadge}>Featured</Badge>
                             </InlineStack>
-                            <Text as="p" variant="bodyMd" className={styles.collageCategory}>
+                            <Text as="p" variant="bodyMd" className={styles.partnerCategory}>
                               Customer Service Excellence
                             </Text>
                           </BlockStack>
                         </InlineStack>
-                        <Text as="p" variant="bodyLg" className={styles.collageDescription}>
+                        <Text as="p" variant="bodyLg" className={styles.partnerDescription}>
                   Professional customer service for e-commerce: brand and dropshipping. Complete management, virtual assistance, AI solutions.
                         </Text>
                         <InlineStack gap="200" wrap={true}>
-                          <Box className={styles.collageTag}>
+                          <Box className={styles.featureTag}>
                             <Text as="p" variant="bodySm">🤖 AI-Powered</Text>
                           </Box>
-                          <Box className={styles.collageTag}>
+                          <Box className={styles.featureTag}>
                             <Text as="p" variant="bodySm">📞 24/7 Support</Text>
                           </Box>
-                          <Box className={styles.collageTag}>
+                          <Box className={styles.featureTag}>
                             <Text as="p" variant="bodySm">⚡ Fast Response</Text>
                           </Box>
                         </InlineStack>
+                        <Box paddingBlockStart="200">
+                          <Button variant="primary" size="slim" className={styles.partnerButton}>
+                            Get Started
+                          </Button>
+                        </Box>
                       </BlockStack>
-                      <Button variant="primary" size="slim" className={styles.collageButton}>
-                        Get Started
-                      </Button>
-                    </InlineStack>
+                    </Box>
                   </BlockStack>
                 </Card>
               </Box>
 
-              {/* DECO - Medium Card */}
-              <Box className={styles.collageItem2}>
-                <Card className={styles.mediumCollageCard}>
+              {/* Right Column - DECO and Chazify Stacked */}
+              <Box className={styles.partnerItem2}>
+                {/* DECO Card */}
+                <Card className={styles.standardPartnerCard}>
                   <BlockStack gap="300">
                     <InlineStack align="space-between" blockAlign="start">
                       <BlockStack gap="200">
                         <InlineStack gap="200" align="start">
-                          <Box className={styles.collageLogoSmall}>
+                          <Box className={styles.partnerLogoSmall}>
                             <Thumbnail
                               source="https://cdn.shopify.com/app-store/listing_images/13484bd181d58bce4fa70e4baa708e2f/icon/CJuBqcmj-IYDEAE=.jpeg"
                               alt="DECO"
@@ -774,19 +592,19 @@ export default function Dashboard() {
                             />
                           </Box>
                           <BlockStack gap="100">
-                            <Text as="h3" variant="headingMd" className={styles.collageName}>
+                            <Text as="h3" variant="headingMd" className={styles.partnerName}>
                               DECO
                             </Text>
-                            <Text as="p" variant="bodySm" className={styles.collageCategory}>
+                            <Text as="p" variant="bodySm" className={styles.partnerCategory}>
                               Visual Marketing
                             </Text>
                           </BlockStack>
                         </InlineStack>
-                        <Text as="p" variant="bodyMd" className={styles.collageDescription}>
+                        <Text as="p" variant="bodyMd" className={styles.partnerDescription}>
                   Boost sales with eye-catching badges, product labels & banner bars.
                         </Text>
                         <InlineStack gap="200" align="start">
-                          <Box className={styles.ratingCollage}>
+                          <Box className={styles.ratingBox}>
                             <Text as="p" variant="bodyMd" fontWeight="bold" className={styles.stars}>
                               ⭐⭐⭐⭐⭐
                             </Text>
@@ -796,22 +614,20 @@ export default function Dashboard() {
                           </Box>
                         </InlineStack>
                       </BlockStack>
-                      <Button variant="secondary" size="slim" className={styles.collageButton}>
+                      <Button variant="secondary" size="slim" className={styles.partnerButton}>
                         Explore
                       </Button>
                     </InlineStack>
                   </BlockStack>
                 </Card>
-              </Box>
 
-              {/* Chazify - Small Card */}
-              <Box className={styles.collageItem3}>
-                <Card className={styles.smallCollageCard}>
+                {/* Chazify Card */}
+                <Card className={styles.standardPartnerCard}>
                   <BlockStack gap="200">
                     <InlineStack align="space-between" blockAlign="start">
                       <BlockStack gap="200">
                         <InlineStack gap="200" align="start">
-                          <Box className={styles.collageLogoSmall}>
+                          <Box className={styles.partnerLogoSmall}>
                             <Thumbnail
                               source="https://cdn.shopify.com/app-store/listing_images/503a9dd92c4f92c285315f35dd858797/icon/CJr3ysaQrIQDEAE=.jpeg"
                               alt="Chazify"
@@ -819,19 +635,19 @@ export default function Dashboard() {
                             />
                           </Box>
                           <BlockStack gap="100">
-                            <Text as="h3" variant="headingMd" className={styles.collageName}>
+                            <Text as="h3" variant="headingMd" className={styles.partnerName}>
                               Chazify
                             </Text>
-                            <Text as="p" variant="bodySm" className={styles.collageCategory}>
+                            <Text as="p" variant="bodySm" className={styles.partnerCategory}>
                               Reviews & Trust
                             </Text>
                           </BlockStack>
                         </InlineStack>
-                        <Text as="p" variant="bodySm" className={styles.collageDescription}>
+                        <Text as="p" variant="bodySm" className={styles.partnerDescription}>
                           Automate post-purchase reviews with customizable layouts.
                         </Text>
                       </BlockStack>
-                      <Button variant="secondary" size="slim" className={styles.collageButton}>
+                      <Button variant="secondary" size="slim" className={styles.partnerButton}>
                         Try
                       </Button>
                     </InlineStack>
