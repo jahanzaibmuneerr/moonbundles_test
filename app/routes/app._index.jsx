@@ -1,5 +1,17 @@
 import { useLoaderData } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
+import { 
+  Page, 
+  Card, 
+  Text, 
+  BlockStack,
+  InlineStack,
+  Button,
+  Badge,
+  Box,
+  Thumbnail,
+  ProgressBar
+} from "@shopify/polaris";
 import { authenticate } from "../shopify.server";
 import styles from "../styles/dashboard.module.css";
 
@@ -12,326 +24,644 @@ export const loader = async ({ request }) => {
 
 export default function Dashboard() {
   const { shopName } = useLoaderData();
+  
+  // Usage data - in a real app, this would come from your backend
+  const usageData = {
+    currentRevenue: 0.00,
+    planLimit: Infinity, // ∞ for unlimited plans
+    resetDate: "Nov 01, 2025",
+    progressPercentage: 0
+  };
 
   return (
-    <s-page heading="Dashboard" full-width>
-      <div className={styles.dashboard}>
+    <Page fullWidth>
+      <BlockStack gap="300">
         {/* Header Row: Greeting + Hero */}
-        <div className={styles.headerRow}>
+        <InlineStack gap="200" wrap={false}>
           {/* Greeting Section */}
-          <div className={styles.greeting}>
-            <h2 className={styles.greetingText}>
-              Hi, <span className={styles.shopName}>{shopName}</span>! 👋
-            </h2>
-            <p className={styles.greetingSubtext}>
+          <Card>
+            <BlockStack gap="100">
+              <Text as="h2" variant="headingLg">
+                Hi, {shopName}! 👋
+              </Text>
+              <Text as="p" variant="bodyMd" tone="subdued">
               Here's your performance overview for today
-            </p>
-          </div>
+              </Text>
+              
+              {/* Current Plan Display */}
+              <Box paddingBlockStart="300">
+                <Card background="bg-surface-secondary" className={styles.planCard}>
+                  <BlockStack gap="200">
+                    <InlineStack align="space-between" blockAlign="center">
+                      <BlockStack gap="100">
+                        <Text as="p" variant="bodyMd" fontWeight="semibold" className={styles.planTitle}>
+                          Current Plan
+                        </Text>
+                        <InlineStack gap="200" align="start">
+                          <Badge tone="success" className={styles.planBadge}>Pro</Badge>
+                          <Text as="p" variant="bodyLg" fontWeight="bold" className={styles.planPrice}>
+                            $29.99/month
+                          </Text>
+                        </InlineStack>
+                      </BlockStack>
+                      <Button variant="secondary" size="slim" className={styles.upgradeButton}>
+                        Upgrade
+                      </Button>
+                    </InlineStack>
+                    <Text as="p" variant="bodySm" tone="subdued" className={styles.planDescription}>
+                      From $2,000.00 to $10,000.00 in monthly revenue from Moon Bundle
+                    </Text>
+                  </BlockStack>
+                </Card>
+              </Box>
+            </BlockStack>
+          </Card>
 
           {/* Hero Section */}
-          <div className={styles.hero}>
-            <h1 className={styles.heroTitle}>Maximize Your Revenue Across the Customer Journey</h1>
-            <p className={styles.heroSubtitle}>
+          <Box width="100%">
+            <Card className={styles.hero}>
+              <BlockStack gap="100">
+                <Text as="h1" variant="headingLg" alignment="center">
+                  Maximize Your Revenue Across the Customer Journey
+                </Text>
+                <Text as="p" variant="bodyLg" alignment="center">
               Drive conversions at every stage: Before Add to Cart, During Cart, and After Purchase
-            </p>
-          </div>
-        </div>
+                </Text>
+                
+                {/* Usage Progress Bar */}
+                <Box paddingBlockStart="200">
+                  <Card background="bg-surface" className={styles.usageCard}>
+                    <BlockStack gap="200">
+                      <InlineStack align="space-between" blockAlign="center">
+                        <Text as="p" variant="bodyMd" fontWeight="semibold" className={styles.usageTitle}>
+                          Usage: ${usageData.currentRevenue.toFixed(2)}/{usageData.planLimit === Infinity ? '∞' : `$${usageData.planLimit.toLocaleString()}`}
+                        </Text>
+                        <Text as="p" variant="bodySm" tone="subdued">
+                          {usageData.progressPercentage}%
+                        </Text>
+                      </InlineStack>
+                      <ProgressBar 
+                        progress={usageData.progressPercentage} 
+                        size="small"
+                        color={usageData.progressPercentage > 80 ? "critical" : usageData.progressPercentage > 60 ? "warning" : "highlight"}
+                      />
+                      <Text as="p" variant="bodySm" tone="subdued" alignment="center">
+                        Resets on {usageData.resetDate}
+                      </Text>
+                    </BlockStack>
+                  </Card>
+                </Box>
+              </BlockStack>
+            </Card>
+          </Box>
+        </InlineStack>
 
-        {/* Performance Overview Section */}
-        <div className={styles.performanceSection}>
-          <h2 className={styles.performancetitle}>Performance Statistics</h2>
-          <div className={styles.metricsGrid}>
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>$10,840</div>
-              <div className={styles.metricLabel}>Total Revenue Generated</div>
-              <div className={styles.metricTrend}>↑ 24% vs last month</div>
-            </div>
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>30.2%</div>
-              <div className={styles.metricLabel}>Average AOV Increase</div>
-              <div className={styles.metricTrend}>↑ 5.3% vs last month</div>
-            </div>
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>2,847</div>
-              <div className={styles.metricLabel}>Customers Converted</div>
-              <div className={styles.metricTrend}>↑ 18% vs last month</div>
-            </div>
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>68%</div>
-              <div className={styles.metricLabel}>Offer Acceptance Rate</div>
-              <div className={styles.metricTrend}>↑ 3% vs last month</div>
-            </div>
-          </div>
-        </div>
 
         {/* Funnel Stages Section */}
-        <div className={styles.funnelSection}>
-          <h2 className={styles.funnelTitle}>Revenue Optimization Stages</h2>
-          <div className={styles.funnelGrid}>
+        <BlockStack gap="300">
+          <Text as="h2" variant="headingLg" alignment="center">
+            Revenue Optimization Stages
+          </Text>
+
+          <InlineStack gap="200" wrap={false}>
             {/* Stage 1: Before Add to Cart */}
-          <div className={styles.funnelStage}>
-            <div className={styles.stageHeader}>
-              <div className={styles.stageHeaderTop}>
-                <div className={styles.stageBadge}>Stage 1</div>
-                <h2 className={styles.stageTitle}>Before Add to Cart</h2>
-              </div>
-              <div className={styles.aovMetric}>
-                <div className={styles.aovValue}>+28.5%</div>
-                <div className={styles.aovLabel}>AOV Increase</div>
-              </div>
-              <p className={styles.stageDescription}>
+            <Box width="100%">
+              <Card>
+                <BlockStack gap="300">
+                  <Card background="bg-surface-secondary">
+                    <BlockStack gap="300">
+                      <InlineStack align="space-between" blockAlign="start">
+                        <BlockStack gap="200">
+                          <Badge tone="info" className={styles.stageBadge}>Stage 1</Badge>
+                          <Text as="h3" variant="headingMd">
+                            Before Add to Cart
+                          </Text>
+                        </BlockStack>
+                        <Box className={styles.aovMetric} padding="300" borderRadius="200">
+                          <BlockStack gap="050">
+                            <Text as="p" variant="headingLg" fontWeight="bold">
+                              +28.5%
+                            </Text>
+                            <Text as="p" variant="bodySm">
+                              AOV Increase
+                            </Text>
+                          </BlockStack>
+                        </Box>
+                      </InlineStack>
+                      <Text as="p" variant="bodyMd" tone="subdued">
                 Capture customer interest with compelling bundles and offers on product pages
-              </p>
-            </div>
+                      </Text>
+                      <Box paddingBlockStart="200">
+                        <InlineStack gap="200">
+                          <Button variant="primary" size="slim" onClick={() => alert('Create new bundle')}>
+                            + New Bundle
+                          </Button>
+                          <Button size="slim" onClick={() => alert('View all bundles')}>
+                            View All
+                          </Button>
+                          <Button variant="secondary" size="slim" onClick={() => alert('View analytics for bundles')}>
+                            Analytics
+                          </Button>
+                        </InlineStack>
+                      </Box>
+                    </BlockStack>
+                  </Card>
 
-            <div className={styles.stageContent}>
-              <div className={styles.offerTypes}>
-                <div className={styles.offerCard}>
-                  <div className={styles.offerIcon}>📦</div>
-                  <div className={styles.offerInfo}>
-                    <h4 className={styles.offerName}>Bundles</h4>
-                    <div className={styles.offerStats}>
-                      <span className={styles.offerCount}>5 active</span>
-                      <span className={styles.offerRevenue}>$2,450</span>
-                    </div>
-                  </div>
-                </div>
+                  <BlockStack gap="300">
+                        {/* Bundles */}
+                        <Card background="bg-surface-secondary">
+                          <InlineStack gap="300" align="start">
+                            <Box background="bg-surface" padding="300" borderRadius="200">
+                              <Text as="p" variant="headingLg">📦</Text>
+                            </Box>
+                            <BlockStack gap="200">
+                              <Text as="h4" variant="bodyLg" fontWeight="semibold">
+                                Bundles with gifts and discounts
+                              </Text>
+                              <InlineStack gap="200" align="start">
+                                <Badge>5 active</Badge>
+                                <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
+                                  $2,450
+                                </Text>
+                              </InlineStack>
+                            </BlockStack>
+                          </InlineStack>
+                        </Card>
 
-                <div className={styles.offerCard}>
-                  <div className={styles.offerIcon}>🎁</div>
-                  <div className={styles.offerInfo}>
-                    <h4 className={styles.offerName}>Free Gifts</h4>
-                    <div className={styles.offerStats}>
-                      <span className={styles.offerCount}>3 active</span>
-                      <span className={styles.offerRevenue}>$890</span>
-                    </div>
-                  </div>
-                </div>
+                  </BlockStack>
 
-                <div className={styles.offerCard}>
-                  <div className={styles.offerIcon}>➕</div>
-                  <div className={styles.offerInfo}>
-                    <h4 className={styles.offerName}>Add-ons</h4>
-                    <div className={styles.offerStats}>
-                      <span className={styles.offerCount}>2 active</span>
-                      <span className={styles.offerRevenue}>$650</span>
-                    </div>
-                  </div>
-                </div>
+                </BlockStack>
+              </Card>
+            </Box>
 
-                <div className={styles.offerCard}>
-                  <div className={styles.offerIcon}>📊</div>
-                  <div className={styles.offerInfo}>
-                    <h4 className={styles.offerName}>Quantity Breaks</h4>
-                    <div className={styles.offerStats}>
-                      <span className={styles.offerCount}>2 active</span>
-                      <span className={styles.offerRevenue}>$1,200</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.stageActions}>
-                <s-button variant="primary" onClick={() => alert('Create new bundle')}>
-                  + New Bundle
-                </s-button>
-                <s-button variant="secondary" onClick={() => alert('View all bundles')}>
+            {/* Stage 2: Cart - COMING SOON */}
+            <Box width="100%">
+              <Card>
+                <BlockStack gap="300">
+                  <Card background="bg-surface-secondary">
+                    <BlockStack gap="300">
+                      <InlineStack align="space-between" blockAlign="start">
+                        <BlockStack gap="200">
+                          <Badge tone="attention" className={styles.stageBadge}>Stage 2 - INCOMING</Badge>
+                          <Text as="h3" variant="headingMd">
+                            In Cart (Drawer)
+                          </Text>
+                        </BlockStack>
+                        <Box className={`${styles.aovMetric} ${styles.aovMetricDisabled}`} padding="300" borderRadius="200">
+                          <BlockStack gap="050">
+                            <Text as="p" variant="headingLg" fontWeight="bold">
+                              --
+                            </Text>
+                            <Text as="p" variant="bodySm">
+                              AOV Increase
+                            </Text>
+                          </BlockStack>
+                        </Box>
+                      </InlineStack>
+                      <Text as="p" variant="bodyMd" tone="subdued">
+                        Increase cart value with strategic upsells and cross-sells in the cart drawer
+                      </Text>
+                      <Box paddingBlockStart="200">
+                        <InlineStack gap="200">
+                          <Button variant="primary" size="slim" disabled onClick={() => alert('Create new cart offer')}>
+                            + New Cart Offer
+                          </Button>
+                          <Button size="slim" disabled onClick={() => alert('View all cart offers')}>
                   View All
-                </s-button>
-              </div>
-            </div>
-          </div>
+                          </Button>
+                          <Button variant="secondary" size="slim" disabled onClick={() => alert('View analytics for cart offers')}>
+                            Analytics
+                          </Button>
+                        </InlineStack>
+                      </Box>
+                      <Box paddingBlockStart="200">
+                        <Badge tone="warning" className={styles.comingSoonBadge}>Coming Soon</Badge>
+                      </Box>
+                    </BlockStack>
+                  </Card>
 
-          {/* Stage 2: Cart - INCOMING */}
-          <div className={`${styles.funnelStage} ${styles.comingSoon}`}>
-            <div className={styles.comingSoonBadge}>
-              <span className={styles.sparkle}>✨</span>
-              Coming Soon
-              <span className={styles.sparkle}>✨</span>
-            </div>
-            
-            <div className={styles.stageHeader}>
-              <div className={styles.stageHeaderTop}>
-                <div className={`${styles.stageBadge} ${styles.stageBadgeDisabled}`}>Stage 2</div>
-                <h2 className={styles.stageTitle}>Cart Page</h2>
-              </div>
-              <div className={`${styles.aovMetric} ${styles.aovMetricDisabled}`}>
-                <div className={styles.aovValue}>--</div>
-                <div className={styles.aovLabel}>AOV Increase</div>
-              </div>
-              <p className={styles.stageDescription}>
-                Increase cart value with strategic upsells and cross-sells in the cart drawer
-              </p>
-            </div>
+                  <Card background="bg-surface-secondary">
+                    <BlockStack gap="300">
+                      <InlineStack gap="300" align="center" blockAlign="center">
+                        <Text as="p" variant="heading2xl">🛒</Text>
+                        <Text as="h3" variant="headingMd" fontWeight="bold">
+                          Powerful Cart Optimization Features
+                        </Text>
+                      </InlineStack>
+                      
+                      <BlockStack gap="200">
+                        <InlineStack gap="200" align="start">
+                          <Badge tone="success">✓</Badge>
+                          <Text as="p" variant="bodyMd">Cart Drawer Upsells</Text>
+                        </InlineStack>
+                        <InlineStack gap="200" align="start">
+                          <Badge tone="success">✓</Badge>
+                          <Text as="p" variant="bodyMd">Smart Cross-Sells</Text>
+                        </InlineStack>
+                        <InlineStack gap="200" align="start">
+                          <Badge tone="success">✓</Badge>
+                          <Text as="p" variant="bodyMd">Progressive Discounts</Text>
+                        </InlineStack>
+                      </BlockStack>
 
-            <div className={styles.stageContent}>
-              <div className={styles.teaserContent}>
-                <div className={styles.teaserIcon}>🛒</div>
-                <h3 className={styles.teaserTitle}>Powerful Cart Optimization Features</h3>
-                <ul className={styles.featureList}>
-                  <li className={styles.featureItem}>
-                    <span className={styles.checkmark}>✓</span>
-                    Cart Drawer Upsells
-                  </li>
-                  <li className={styles.featureItem}>
-                    <span className={styles.checkmark}>✓</span>
-                    Smart Cross-Sells
-                  </li>
-                  <li className={styles.featureItem}>
-                    <span className={styles.checkmark}>✓</span>
-                    Order Bumps
-                  </li>
-                  <li className={styles.featureItem}>
-                    <span className={styles.checkmark}>✓</span>
-                    Progressive Discounts
-                  </li>
-                </ul>
-              </div>
+                      <Box paddingBlockStart="200">
+                        <Text as="p" variant="bodySm" tone="subdued" alignment="center">
+                          These powerful features will be available soon
+                        </Text>
+                      </Box>
+                    </BlockStack>
+                  </Card>
 
-              <div className={styles.stageActions}>
-                <s-button variant="primary" disabled>
-                  + New Cart Offer
-                </s-button>
-                <s-button variant="secondary" disabled>
-                  View All
-      </s-button>
-              </div>
-            </div>
-          </div>
+                </BlockStack>
+              </Card>
+            </Box>
 
-          {/* Stage 3: After Add to Cart */}
-          <div className={styles.funnelStage}>
-            <div className={styles.stageHeader}>
-              <div className={styles.stageHeaderTop}>
-                <div className={styles.stageBadge}>Stage 3</div>
-                <h2 className={styles.stageTitle}>After Add to Cart</h2>
-              </div>
-              <div className={styles.aovMetric}>
-                <div className={styles.aovValue}>+32.8%</div>
-                <div className={styles.aovLabel}>AOV Increase</div>
-              </div>
-              <p className={styles.stageDescription}>
+            {/* Stage 3: After Add to Cart */}
+            <Box width="100%">
+              <Card>
+                <BlockStack gap="300">
+                  <Card background="bg-surface-secondary">
+                    <BlockStack gap="300">
+                      <InlineStack align="space-between" blockAlign="start">
+                        <BlockStack gap="200">
+                          <Badge tone="success" className={styles.stageBadge}>Stage 3</Badge>
+                          <Text as="h3" variant="headingMd">
+                            After Add to Cart
+                          </Text>
+                        </BlockStack>
+                        <Box className={styles.aovMetric} padding="300" borderRadius="200">
+                          <BlockStack gap="050">
+                            <Text as="p" variant="headingLg" fontWeight="bold">
+                              +32.8%
+                            </Text>
+                            <Text as="p" variant="bodySm">
+                              AOV Increase
+                            </Text>
+                          </BlockStack>
+                        </Box>
+                      </InlineStack>
+                      <Text as="p" variant="bodyMd" tone="subdued">
                 Maximize revenue with post-purchase upsells and thank you page offers
-              </p>
-            </div>
+                      </Text>
+                      <Box paddingBlockStart="200">
+                        <InlineStack gap="200">
+                          <Button variant="primary" size="slim" onClick={() => alert('Create new offer')}>
+                            + New Offer
+                          </Button>
+                          <Button size="slim" onClick={() => alert('View all offers')}>
+                            View All
+                          </Button>
+                          <Button variant="secondary" size="slim" onClick={() => alert('View analytics for offers')}>
+                            Analytics
+                          </Button>
+                        </InlineStack>
+                      </Box>
+                    </BlockStack>
+                  </Card>
 
-            <div className={styles.stageContent}>
-              <div className={styles.offerTypes}>
-                <div className={styles.offerCard}>
-                  <div className={styles.offerIcon}>⚡</div>
-                  <div className={styles.offerInfo}>
-                    <h4 className={styles.offerName}>One-Click Upsells</h4>
-                    <div className={styles.offerStats}>
-                      <span className={styles.offerCount}>5 active</span>
-                      <span className={styles.offerRevenue}>$3,200</span>
-                    </div>
-                  </div>
-                </div>
+                  <BlockStack gap="300">
+                    {/* One-Click Upsells */}
+                    <Card background="bg-surface-secondary">
+                      <InlineStack gap="300" align="start">
+                        <Box background="bg-surface" padding="300" borderRadius="200">
+                          <Text as="p" variant="headingLg">⚡</Text>
+                        </Box>
+                        <BlockStack gap="200">
+                          <Text as="h4" variant="bodyLg" fontWeight="semibold">
+                            One-Click Upsells
+                          </Text>
+                          <InlineStack gap="200" align="start">
+                            <Badge>5 active</Badge>
+                            <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
+                              $3,200
+                            </Text>
+                          </InlineStack>
+                        </BlockStack>
+                      </InlineStack>
+                    </Card>
 
-                <div className={styles.offerCard}>
-                  <div className={styles.offerIcon}>🎉</div>
-                  <div className={styles.offerInfo}>
-                    <h4 className={styles.offerName}>Thank You Page Offers</h4>
-                    <div className={styles.offerStats}>
-                      <span className={styles.offerCount}>3 active</span>
-                      <span className={styles.offerRevenue}>$1,450</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                    {/* Thank You Page Offers */}
+                    <Card background="bg-surface-secondary">
+                      <InlineStack gap="300" align="start">
+                        <Box background="bg-surface" padding="300" borderRadius="200">
+                          <Text as="p" variant="headingLg">🎉</Text>
+                        </Box>
+                        <BlockStack gap="200">
+                          <Text as="h4" variant="bodyLg" fontWeight="semibold">
+                            Thank You Page Offers
+                          </Text>
+                          <InlineStack gap="200" align="start">
+                            <Badge>3 active</Badge>
+                            <Text as="span" variant="bodyLg" fontWeight="bold" className={styles.offerRevenue}>
+                              $1,450
+                            </Text>
+                          </InlineStack>
+                        </BlockStack>
+                      </InlineStack>
+                    </Card>
+                  </BlockStack>
 
-              <div className={styles.stageActions}>
-                <s-button variant="primary" onClick={() => alert('Create new offer')}>
-                  + New Offer
-          </s-button>
-                <s-button variant="secondary" onClick={() => alert('View all offers')}>
-                  View All
-            </s-button>
-              </div>
-            </div>
-          </div>
+                </BlockStack>
+              </Card>
+            </Box>
+          </InlineStack>
+        </BlockStack>
 
-          </div>
-        </div>
 
-        {/* Preferred Partners Section */}
-        <div className={styles.partnersSection}>
-          <h2 className={styles.partnersTitle}>Preferred Partners</h2>
-          <div className={styles.partnersGrid}>
-            
-            {/* Partner 1: Onially */}
-            <div className={styles.partnerCard}>
-              <div className={styles.partnerBanner}>
-                <img 
-                  src="https://www.onially.com/cdn/shop/files/Logo_Onially_noir.png" 
+        {/* Affiliate Program & Upcoming Features Section */}
+        <InlineStack gap="200" wrap={false}>
+          {/* Affiliate Program - 50% */}
+          <Box width="100%" className={styles.equalBox}>
+            <Card className={styles.affiliateCard}>
+              <BlockStack gap="300">
+                <InlineStack align="space-between" blockAlign="start">
+                  <BlockStack gap="200">
+                    <InlineStack gap="200" align="start">
+                      <Box className={styles.affiliateIcon}>
+                        <Text as="p" variant="heading2xl">💰</Text>
+                      </Box>
+                      <BlockStack gap="100">
+                        <Text as="h2" variant="headingLg" className={styles.affiliateTitle}>
+                          Your Affiliate Program
+                        </Text>
+                        <Text as="p" variant="bodyMd" className={styles.affiliateSubtitle}>
+                          Earn 50% lifetime commission by referring Moon Bundle to other merchants
+                        </Text>
+                      </BlockStack>
+                    </InlineStack>
+                  </BlockStack>
+                  <Box paddingBlockStart="200">
+                    <Button variant="primary" size="slim" className={styles.affiliateButton}>
+                      Manage Affiliates
+                    </Button>
+                  </Box>
+                </InlineStack>
+
+                <Card background="bg-surface" className={styles.affiliateLinkCard}>
+                  <BlockStack gap="300">
+                    <Text as="h3" variant="headingMd" className={styles.linkTitle}>
+                      Your Affiliate Link
+                    </Text>
+                    <Box className={styles.linkContainer}>
+                      <Text as="p" variant="bodySm" fontFamily="mono" className={styles.affiliateLink}>
+                        https://moonbundle.beyondagency.store/affiliate-link?ref=CH436HWLVV
+                      </Text>
+                    </Box>
+                    <Text as="p" variant="bodySm" className={styles.linkDescription}>
+                      Share this link to earn 50% lifetime commission on every referral
+                    </Text>
+                    <Box paddingBlockStart="200">
+                      <InlineStack gap="200" align="start">
+                        <Button variant="secondary" size="slim" className={styles.actionButton}>
+                          Copy Link
+                        </Button>
+                        <Button variant="secondary" size="slim" className={styles.actionButton}>
+                          Share
+                        </Button>
+                      </InlineStack>
+                    </Box>
+                  </BlockStack>
+                </Card>
+
+              </BlockStack>
+            </Card>
+          </Box>
+
+          {/* Upcoming Features - 50% */}
+          <Box width="100%" className={styles.equalBox}>
+            <Card className={styles.upcomingCard}>
+              <BlockStack gap="300">
+                <InlineStack align="space-between" blockAlign="start">
+                  <BlockStack gap="200">
+                    <InlineStack gap="200" align="start">
+                      <Box className={styles.upcomingIcon}>
+                        <Text as="p" variant="heading2xl">🚀</Text>
+                      </Box>
+                      <BlockStack gap="100">
+                        <Text as="h2" variant="headingLg" className={styles.upcomingTitle}>
+                          New Features Coming Soon
+                        </Text>
+                        <Text as="p" variant="bodyMd" className={styles.upcomingSubtitle}>
+                          Exciting updates in development to enhance your Moon Bundle experience
+                        </Text>
+                      </BlockStack>
+                    </InlineStack>
+                  </BlockStack>
+                  <Box paddingBlockStart="200">
+                    <Button variant="primary" size="slim" className={styles.affiliateButton}>
+                      View Roadmap
+                    </Button>
+                  </Box>
+                </InlineStack>
+
+                <Card background="bg-surface" className={styles.featuresCard}>
+                  <BlockStack gap="200">
+                    <Text as="h3" variant="headingMd" className={styles.featuresTitle}>
+                      What's Coming Next
+                    </Text>
+                    <BlockStack gap="150">
+                      <InlineStack gap="200" align="start">
+                        <Box className={styles.featureIcon}>
+                          <Text as="p" variant="bodyLg">🎁</Text>
+                        </Box>
+                        <BlockStack gap="050">
+                          <Text as="p" variant="bodyMd" fontWeight="semibold">
+                            Upsell Gift Offers
+                          </Text>
+                          <Text as="p" variant="bodySm" tone="subdued">
+                            Smart gift recommendations
+                          </Text>
+                        </BlockStack>
+                      </InlineStack>
+                      <InlineStack gap="200" align="start">
+                        <Box className={styles.featureIcon}>
+                          <Text as="p" variant="bodyLg">📊</Text>
+                        </Box>
+                        <BlockStack gap="050">
+                          <Text as="p" variant="bodyMd" fontWeight="semibold">
+                            Advanced Analytics
+                          </Text>
+                          <Text as="p" variant="bodySm" tone="subdued">
+                            Performance insights
+                          </Text>
+                        </BlockStack>
+                      </InlineStack>
+                    </BlockStack>
+                  </BlockStack>
+                </Card>
+
+              </BlockStack>
+            </Card>
+          </Box>
+        </InlineStack>
+
+        {/* Creative Partners Section - Modern Layout */}
+        <Box className={styles.partnersContainer}>
+          <BlockStack gap="300">
+            {/* Partners Header */}
+            <InlineStack align="start" blockAlign="start" gap="200">
+              <Box className={styles.partnersIcon}>
+                <Text as="p" variant="headingLg">🚀</Text>
+              </Box>
+              <BlockStack gap="100" align="start">
+                <Text as="h2" variant="headingLg" className={styles.partnersTitle}>
+                  Power Your Store
+                </Text>
+                <Text as="p" variant="bodySm" className={styles.partnersSubtitle}>
+                  Essential apps that supercharge your Moon Bundle experience
+                </Text>
+              </BlockStack>
+            </InlineStack>
+
+            {/* Partners Grid */}
+            <Box className={styles.partnersGrid}>
+              {/* Featured Partner - Large Card with Banner */}
+              <Box className={styles.collageItem1}>
+                <Card className={styles.featuredPartnerCard}>
+                  <BlockStack gap="0">
+                    {/* Banner Image */}
+                    <Box className={styles.bannerContainer}>
+                      <img 
+                        src="https://moonbundle.beyondagency.store/assets/banniere-sav-B_ruKNTc.jpg" 
+                        alt="Onially Customer Service Banner"
+                        className={styles.bannerImage}
+                      />
+                    </Box>
+                    
+                    {/* Content Section */}
+                    <Box padding="400">
+                      <BlockStack gap="300">
+                        <InlineStack gap="300" align="start" blockAlign="center">
+                          <Box className={styles.partnerLogo}>
+                            <Thumbnail
+                              source="https://www.onially.com/cdn/shop/files/Logo_Onially_noir.png"
                   alt="Onially"
-                  className={styles.partnerBannerLogo}
-                />
-              </div>
-              <div className={styles.partnerContent}>
-                <h3 className={styles.partnerName}>Onially - After-sales service</h3>
-                <p className={styles.partnerDescription}>
+                              size="large"
+                            />
+                          </Box>
+                          <BlockStack gap="200">
+                            <InlineStack gap="200" align="start" blockAlign="center">
+                              <Text as="h3" variant="headingLg" className={styles.partnerName}>
+                                Onially
+                              </Text>
+                              <Badge tone="success" className={styles.featuredBadge}>Featured</Badge>
+                            </InlineStack>
+                            <Text as="p" variant="bodyMd" className={styles.partnerCategory}>
+                              Customer Service Excellence
+                            </Text>
+                          </BlockStack>
+                        </InlineStack>
+                        <Text as="p" variant="bodyLg" className={styles.partnerDescription}>
                   Professional customer service for e-commerce: brand and dropshipping. Complete management, virtual assistance, AI solutions.
-                </p>
-                <s-button variant="secondary" size="slim">
-                  View App
-                </s-button>
-              </div>
-            </div>
+                        </Text>
+                        <InlineStack gap="200" wrap={true}>
+                          <Box className={styles.featureTag}>
+                            <Text as="p" variant="bodySm">🤖 AI-Powered</Text>
+                          </Box>
+                          <Box className={styles.featureTag}>
+                            <Text as="p" variant="bodySm">📞 24/7 Support</Text>
+                          </Box>
+                          <Box className={styles.featureTag}>
+                            <Text as="p" variant="bodySm">⚡ Fast Response</Text>
+                          </Box>
+                        </InlineStack>
+                        <Box paddingBlockStart="200">
+                          <Button variant="primary" size="slim" className={styles.partnerButton}>
+                            Get Started
+                          </Button>
+                        </Box>
+                      </BlockStack>
+                    </Box>
+                  </BlockStack>
+                </Card>
+              </Box>
 
-            {/* Partner 2: DECO */}
-            <div className={styles.partnerCard}>
-              <div className={styles.partnerHeader}>
-                <img 
-                  src="https://cdn.shopify.com/app-store/listing_images/13484bd181d58bce4fa70e4baa708e2f/icon/CJuBqcmj-IYDEAE=.jpeg" 
-                  alt="DECO Product Labels & Badges"
-                  className={styles.partnerLogoImage}
-                />
-                <div className={styles.partnerRating}>
-                  <span className={styles.stars}>★★★★★</span>
-                  <span className={styles.ratingText}>4.9 (781 Reviews)</span>
-                </div>
-              </div>
-              <div className={styles.partnerContent}>
-                <h3 className={styles.partnerName}>DECO Product Labels & Badges</h3>
-                <p className={styles.partnerDescription}>
+              {/* Right Column - DECO and Chazify Stacked */}
+              <Box className={styles.partnerItem2}>
+                {/* DECO Card */}
+                <Card className={styles.standardPartnerCard}>
+                  <BlockStack gap="300">
+                    <InlineStack align="space-between" blockAlign="start">
+                      <BlockStack gap="200">
+                        <InlineStack gap="200" align="start">
+                          <Box className={styles.partnerLogoSmall}>
+                            <Thumbnail
+                              source="https://cdn.shopify.com/app-store/listing_images/13484bd181d58bce4fa70e4baa708e2f/icon/CJuBqcmj-IYDEAE=.jpeg"
+                              alt="DECO"
+                              size="medium"
+                            />
+                          </Box>
+                          <BlockStack gap="100">
+                            <Text as="h3" variant="headingMd" className={styles.partnerName}>
+                              DECO
+                            </Text>
+                            <Text as="p" variant="bodySm" className={styles.partnerCategory}>
+                              Visual Marketing
+                            </Text>
+                          </BlockStack>
+                        </InlineStack>
+                        <Text as="p" variant="bodyMd" className={styles.partnerDescription}>
                   Boost sales with eye-catching badges, product labels & banner bars.
-                </p>
-                <s-button variant="secondary" size="slim">
-                  View App
-                </s-button>
-              </div>
-            </div>
+                        </Text>
+                        <InlineStack gap="200" align="start">
+                          <Box className={styles.ratingBox}>
+                            <Text as="p" variant="bodyMd" fontWeight="bold" className={styles.stars}>
+                              ⭐⭐⭐⭐⭐
+                            </Text>
+                            <Text as="p" variant="bodySm" tone="subdued">
+                              4.9 (781)
+                            </Text>
+                          </Box>
+                        </InlineStack>
+                      </BlockStack>
+                      <Button variant="secondary" size="slim" className={styles.partnerButton}>
+                        Explore
+                      </Button>
+                    </InlineStack>
+                  </BlockStack>
+                </Card>
 
-            {/* Partner 3: Chazify */}
-            <div className={styles.partnerCard}>
-              <div className={styles.partnerHeader}>
-                <img 
-                  src="https://cdn.shopify.com/app-store/listing_images/503a9dd92c4f92c285315f35dd858797/icon/CJr3ysaQrIQDEAE=.jpeg" 
-                  alt="Chazify Product Reviews App"
-                  className={styles.partnerLogoImage}
-                />
-                <div className={styles.partnerRating}>
-                  <span className={styles.stars}>★★★★★</span>
-                  <span className={styles.ratingText}>5.0 (27 Reviews)</span>
-                </div>
-              </div>
-              <div className={styles.partnerContent}>
-                <h3 className={styles.partnerName}>Chazify – Product Reviews App</h3>
-                <p className={styles.partnerDescription}>
-                  Automate post-purchase reviews with Chazify and display them in fully customizable layouts to build trust and drive repeat sales — Compatible with Hydrogen.
-                </p>
-                <s-button variant="secondary" size="slim">
-                  View App
-                </s-button>
-              </div>
-            </div>
+                {/* Chazify Card */}
+                <Card className={styles.standardPartnerCard}>
+                  <BlockStack gap="200">
+                    <InlineStack align="space-between" blockAlign="start">
+                      <BlockStack gap="200">
+                        <InlineStack gap="200" align="start">
+                          <Box className={styles.partnerLogoSmall}>
+                            <Thumbnail
+                              source="https://cdn.shopify.com/app-store/listing_images/503a9dd92c4f92c285315f35dd858797/icon/CJr3ysaQrIQDEAE=.jpeg"
+                              alt="Chazify"
+                              size="medium"
+                            />
+                          </Box>
+                          <BlockStack gap="100">
+                            <Text as="h3" variant="headingMd" className={styles.partnerName}>
+                              Chazify
+                            </Text>
+                            <Text as="p" variant="bodySm" className={styles.partnerCategory}>
+                              Reviews & Trust
+                            </Text>
+                          </BlockStack>
+                        </InlineStack>
+                        <Text as="p" variant="bodySm" className={styles.partnerDescription}>
+                          Automate post-purchase reviews with customizable layouts.
+                        </Text>
+                      </BlockStack>
+                      <Button variant="secondary" size="slim" className={styles.partnerButton}>
+                        Try
+                      </Button>
+                    </InlineStack>
+                  </BlockStack>
+                </Card>
+              </Box>
 
-          </div>
-        </div>
 
-      </div>
-    </s-page>
+
+            </Box>
+          </BlockStack>
+        </Box>
+      </BlockStack>
+    </Page>
   );
 }
 
